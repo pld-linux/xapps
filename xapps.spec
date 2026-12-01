@@ -8,13 +8,13 @@
 Summary:	Components common to multiple desktop environments
 Summary(pl.UTF-8):	Komponenty wspólne dla wielu środowisk graficznych
 Name:		xapps
-Version:	3.2.2
+Version:	3.4.3
 Release:	1
 License:	LGPL v3+ (library), GPL v3+ (xfce4-set-wallpaper tool)
 Group:		X11/Applications
 #Source0Download: https://github.com/linuxmint/xapp/tags
 Source0:	https://github.com/linuxmint/xapp/archive/%{version}/xapp-%{version}.tar.gz
-# Source0-md5:	16dce80be75001e727a2bd6a465e7379
+# Source0-md5:	251eeee2e92de1ac0d4271b30487192f
 URL:		https://github.com/linuxmint/xapp
 BuildRequires:	cairo-devel
 BuildRequires:	cairo-gobject-devel
@@ -24,6 +24,7 @@ BuildRequires:	gettext-tools
 BuildRequires:	glib2-devel >= 1:2.44.0
 BuildRequires:	gtk+3-devel >= 3.22
 BuildRequires:	gtk-doc
+BuildRequires:	gtk-layer-shell-devel >= 0.8
 BuildRequires:	libdbusmenu-gtk3-devel
 BuildRequires:	libgnomekbd-devel
 BuildRequires:	meson >= 0.56.0
@@ -39,14 +40,15 @@ BuildRequires:	python3-pygobject3-devel >= 3
 %endif
 BuildRequires:	rpm-build >= 4.6
 BuildRequires:	rpmbuild(macros) >= 2.042
+BuildRequires:	wayland-devel
 BuildRequires:	xorg-lib-libX11-devel
 BuildRequires:	xorg-lib-libxkbfile-devel
 Requires(post,postun):	glib2 >= 1:2.44.0
 Requires(post,postun):	gtk-update-icon-cache
-Requires:	%{name}-libs = %{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
 Requires:	hicolor-icon-theme
 # for xapp-gpu-offload
-Requires:	python3-xapps-overrides = %{version}-%{release}
+Requires:	python3-xapps-overrides%{?_isa} = %{version}-%{release}
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -67,9 +69,9 @@ Summary:	X applications utility library
 Summary(pl.UTF-8):	Biblioteka narzędziowa dla aplikacji X
 License:	LGPL v3+
 Group:		X11/Applications
-Requires:	gdk-pixbuf2 >= 2.22.0
-Requires:	glib2 >= 1:2.44.0
-Requires:	gtk+3 >= 3.22
+Requires:	gdk-pixbuf2%{?_isa} >= 2.22.0
+Requires:	glib2%{?_isa} >= 1:2.44.0
+Requires:	gtk+3%{?_isa} >= 3.22
 
 %description libs
 X applications utility library.
@@ -82,14 +84,15 @@ Summary:	Header files for xapp library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki xapp
 License:	LGPL v3+
 Group:		X11/Development/Libraries
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	cairo-devel
-Requires:	gdk-pixbuf2-devel >= 2.22.0
-Requires:	glib2-devel >= 1:2.44.0
-Requires:	gtk+3-devel >= 3.22
-Requires:	libgnomekbd-devel
-Requires:	xorg-lib-libX11-devel
-Requires:	xorg-lib-libxkbfile-devel
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	cairo-devel%{?_isa}
+Requires:	gdk-pixbuf2-devel%{?_isa} >= 2.22.0
+Requires:	glib2-devel%{?_isa} >= 1:2.44.0
+Requires:	gtk+3-devel%{?_isa} >= 3.22
+Requires:	gtk-layer-shell-devel%{?_isa} >= 0.8
+Requires:	libgnomekbd-devel%{?_isa}
+Requires:	xorg-lib-libX11-devel%{?_isa}
+Requires:	xorg-lib-libxkbfile-devel%{?_isa}
 
 %description devel
 Header files for xapp library.
@@ -102,7 +105,7 @@ Summary:	Static xapp library
 Summary(pl.UTF-8):	Statyczna biblioteka xapp
 License:	LGPL v3+
 Group:		X11/Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static xapp library.
@@ -158,8 +161,8 @@ Summary:	Python 2 binding for xapp library
 Summary(pl.UTF-8):	Wiązanie Pythona 2 do biblioteki xapp
 License:	LGPL v3+
 Group:		Libraries/Python
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	python-pygobject3 >= 3
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	python-pygobject3%{?_isa} >= 3
 Obsoletes:	python-xapp < 1.4.8
 
 %description -n python-xapps-overrides
@@ -173,8 +176,8 @@ Summary:	Python 3 binding for xapp library
 Summary(pl.UTF-8):	Wiązanie Pythona 3 do biblioteki xapp
 License:	LGPL v3+
 Group:		Libraries/Python
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	python3-pygobject3 >= 3
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	python3-pygobject3%{?_isa} >= 3
 %if %{without python2}
 Obsoletes:	python-xapps-overrides < %{version}-%{release}
 %endif
@@ -190,9 +193,9 @@ Wiązanie Pythona 3 do biblioteki xapp.
 Summary:	XApp Status Applet for MATE
 Summary(pl.UTF-8):	Applet stanu XApp dla MATE
 Group:		X11/Applications
-Requires:	%{name} = %{version}-%{release}
-Requires:	mate-panel >= 1.18
-Requires:	python3-xapps-overrides = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	mate-panel%{?_isa} >= 1.18
+Requires:	python3-xapps-overrides%{?_isa} = %{version}-%{release}
 
 %description -n mate-applet-xapp-status
 XApp Status Applet for MATE - area where XApp status icons appear.
@@ -207,7 +210,9 @@ XApp.
 %build
 %meson \
 	%{!?with_static_libs:--default-library=shared} \
-	%{?with_apidocs:-Ddocs=true}
+	%{?with_apidocs:-Ddocs=true} \
+	-Dgtk-layer-shell=enabled \
+	-Dkbd-layout-controller=enabled
 
 %meson_build
 
